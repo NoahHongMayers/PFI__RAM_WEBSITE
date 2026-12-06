@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+
+<%- include('../partials/head.ejs') %>
+
+<body>
+    <div class="container">
+        <%- include('../partials/header.ejs') %>
+
+        <main class="mt-4">
+            <h1>RAM States</h1>
+
+            <p>Large basin level: <span id="NIVGB">--</span>%</p>
+            <p>Small basin level: <span id="NIVPB">--</span>%</p>
+            <p>Temperature: <span id="TMPPB">--</span>°C</p>
+            <p>Large valve: <span id="VALVEGB">--</span>%</p>
+            <p>Small valve: <span id="VALVEPB">--</span>%</p>
+            <p>Mode: <span id="MODE">--</span></p>
+
+        </main>
+
+        <%- include('../partials/footer.ejs') %>
+    </div>
+
+    <%- include('../partials/scripts.ejs') %>
+</body>
+
+</html>

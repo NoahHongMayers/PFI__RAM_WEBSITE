@@ -1,0 +1,56 @@
+<!--
+ * @file     home.ejs
+ * @author   Noah Hong Mayers | 202430525@edu.clg.qc.ca
+ * @version  1.0
+ * @date     October 30 2026
+ * @brief    Home page
+ */
+ -->
+<!DOCTYPE html>
+<html>
+
+<%- include('../partials/head.ejs') %>
+
+<body>
+
+    <div class="container">
+
+        <%- include('../partials/header.ejs') %>
+
+        <main class="mt-4">
+            <h1>Sign in</h1>
+
+            <% if (typeof error !== 'undefined' && error) { %>
+            <div class="alert alert-danger" role="alert">
+                <%= error %>
+            </div>
+            <% } %>
+
+            <form action="/login" method="POST">
+                <div class="mb-3">
+                    <label for="login" class="form-label">Login</label>
+                    <input type="text" class="form-control" id="login" name="login" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" name="password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Log in
+                </button>
+            </form>
+
+        </main>
+
+        <%- include('../partials/footer.ejs') %>
+
+    </div>
+
+    <!--==============[ Scripts (must stay at the bottom of body) ]===============-->
+    <%- include('../partials/scripts.ejs') %>
+
+</body>
+
+</html>

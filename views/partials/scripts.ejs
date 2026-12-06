@@ -1,0 +1,46 @@
+<!--
+ * @file     scripts.ejs
+ * @author   Noah Hong Mayers | 202430525@edu.clg.qc.ca
+ * @version  1.0
+ * @date     October 30 2026
+ * @brief    scripts partial
+ */
+ -->
+
+<script src="/socket.io/socket.io.js"></script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Bootstrap Toggle JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap5-toggle@5.4.1/js/bootstrap5-toggle.ecmas.min.js"></script>
+
+<!-- Bootstrap Sliders JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-slider/11.0.2/bootstrap-slider.min.js"></script>
+
+<script>
+    var socket = io();//establish browser - server connection
+
+
+    //READ ===========>> [ Server ===(socket)===> Client(RECEIVED) ]
+    socket.on("ramRead", function (data) {
+
+        if(data.state == "MODE")
+            updateMode(data.stateValue);
+        
+        let pageElement = document.getElementById(data.state);
+
+        if (pageElement) {
+            pageElement.textContent = data.stateValue;//modify states.ejs directly via ID
+        }
+    });
+
+    //WRITE ==============>> [ Client(SEND) ===(socket)===> Server ]
+    function sendCommand(command, commandValue) {
+        socket.emit("ramWrite", {//received by server app.js
+            command: command,
+            value: commandValue.toString()
+        });
+    }
+
+</script>

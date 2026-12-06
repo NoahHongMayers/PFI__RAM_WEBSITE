@@ -1,0 +1,56 @@
+<!--
+ * @file     greeting.ejs
+ * @author   Noah Hong Mayers | 202430525@edu.clg.qc.ca
+ * @version  1.0
+ * @date     October 30 2026
+ * @brief    Greeting Page
+ */
+ -->
+<!DOCTYPE html>
+<html>
+
+<%- include('../partials/head.ejs') %>
+
+<body>
+
+    <div class="container">
+
+        <%- include('../partials/header.ejs') %>
+
+
+        <main class="mt-4">
+
+            <% switch (accessLevel) {
+            case 0: %>
+            <p>Access: Guest</p>
+            <% break;
+
+            case 1: %>
+            <p>Access: Operator</p>
+            <% break;
+
+            case 2: %>
+            <p>Access: Foreman</p>
+            <% break;
+
+            case 3: %>
+            <p>Access: Administrator</p>
+            <% break;
+        } %>
+
+            <form action="/logout" method="POST">
+                <button type="submit" class="btn btn-danger">
+                    Log Out
+                </button>
+            </form>
+        </main>
+
+        <%- include('../partials/footer.ejs') %>
+
+    </div>
+
+
+    <%- include('../partials/scripts.ejs') %>
+</body>
+
+</html>

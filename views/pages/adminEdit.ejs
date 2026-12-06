@@ -1,0 +1,68 @@
+<!--
+ * @file     adminEdit.ejs
+ * @author   Noah Hong Mayers | 202430525@edu.clg.qc.ca
+ * @version  1.0
+ * @date     October 30 2026
+ * @brief    Admin Edit Page
+ */
+ -->
+
+<%- include('../partials/head.ejs') %>
+
+<body>
+
+    <div class="container">
+
+        <%- include('../partials/header.ejs') %>
+
+
+        <main class="mt-4">
+
+            <h1>User Management</h1>
+
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Login</th>
+                        <th>Password</th>
+                        <th>Access Level</th>
+                        <th>Greeting</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% users.forEach(function(user) { %>
+                    <tr>
+                        <td><%= user.id %></td>
+                        <td><%= user.login %></td>
+                        <td>Not displayed</td>
+                        <td><%= user.access_level %></td>
+                        <td><%= user.greeting %></td>
+
+                        <td>
+                            <a href="/adminEdit/<%= user.id %>/editGreeting" class="btn btn-primary">
+                                Edit Greeting
+                            </a>
+
+                            <a href="/adminEdit/<%= user.id %>/editPassword" class="btn btn-warning">
+                                Reset Password
+                            </a>
+                        </td>
+                    </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+
+        </main>
+
+        <%- include('../partials/footer.ejs') %>
+
+    </div>
+
+    <!--==============[ Scripts (must stay at the bottom of body) ]===============-->
+    <%- include('../partials/scripts.ejs') %>
+</body>
+
+</html>

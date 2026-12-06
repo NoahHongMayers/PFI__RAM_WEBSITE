@@ -1,0 +1,53 @@
+<!--
+ * @file     contacts.ejs
+ * @author   Noah Hong Mayers | 202430525@edu.clg.qc.ca
+ * @version  1.0
+ * @date     October 30 2026
+ * @brief    Contacts page
+ -->
+<!DOCTYPE html>
+<html>
+
+<%- include('../partials/head.ejs') %>
+
+
+<body>
+
+    <div class="container">
+
+        <%- include('../partials/header.ejs') %>
+
+        <main class="mt-4">
+
+            <h1>This is the Contact Page</h1>
+
+            <table class="table">
+                <tr>
+                    <th>Name</th>
+                    <td>Noah Hong Mayers</td>
+                </tr>
+                <tr>
+                    <th>Email</th>
+                    <td>noahhongmayers@gmail.com</td>
+                </tr>
+                <tr>
+                    <th>Phone</th>
+                    <td>438 988 5222</td>
+                </tr>
+                <tr>
+                    <th>Address</th>
+                    <td>A200 Rue Cousineau, H7G 3J6</td>
+                </tr>
+            </table>
+
+        </main>
+
+        <%- include('../partials/footer.ejs') %>
+
+    </div>
+
+    <!--==============[ Scripts (must stay at the bottom of body) ]===============-->
+    <%- include('../partials/scripts.ejs') %>
+</body>
+
+</html>

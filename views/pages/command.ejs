@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+
+<%- include('../partials/head.ejs') %>
+
+<body>
+    <div class="container">
+        <%- include('../partials/header.ejs') %>
+
+        <main class="mt-4">
+            <h1>RAM Control Panel</h1>
+
+            <!-- =======================[ MODE SELECT ]=======================-->
+            <section class="card p-3 mb-3" aria-labelledby="operating-mode-heading">
+                <h2 class="h4" id="operating-mode-heading">Operating Mode</h2>
+                <div class="mb-3">
+                    <label class="form-label" for="mode">Mode</label>
+                    <input class="command-control" type="checkbox" id="mode" data-toggle="toggle" data-onlabel="AUTO"
+                        data-offlabel="MANUAL" data-onstyle="success" data-offstyle="warning" data-width="150"
+                        onchange="sendCommand('MODE', this.checked ? 'auto' : 'manuel')">
+                </div>
+            </section>
+
+            <!-- =======================[ PID ]=======================-->
+
+            <fieldset id="pidControls" class="card p-3 mb-3" disabled>
+
+                <section class="card p-3 mb-3" aria-labelledby="setpoints-heading">
+                    <h2 class="h4" id="setpoints-heading">PID Setpoints</h2>
+
+                    <label class="form-label" for="largeSetpoint">Large basin level (%)</label>
+                    <input class="command-control form-control mb-2" id="largeSetpoint" type="number" min="0" max="100"
+                        onchange="sendCommand('CONSNIVGB', this.value)">
+
+                    <label class="form-label" for="smallSetpoint">Small basin level (%)</label>
+                    <input class="command-control form-control mb-2" id="smallSetpoint" type="number" min="0" max="100"
+                        onchange="sendCommand('CONSNIVPB', this.value)">
+
+                    <label class="form-label" for="temperatureSetpoint">Small basin temperature (°C)</label>
+                    <input class="command-control form-control mb-2" id="temperatureSetpoint" type="number" min="0"
+                        max="100" onchange="sendCommand('CONSTMPPB', this.value)">
+                </section>
+
+            </fieldset>
+
+            <!-- =======================[ MANUAL CONTROL ]=======================-->
+            <section class="card p-3 mb-3" aria-labelledby="manual-valves-heading">
+                <h2 class="h4" id="manual-valves-heading">Manual Valve Controls</h2>
+
+                <label class="form-label" for="largeSlider">Large basin valve: <output
+                        id="largeValveValue">0</output>%</label>
+                <input class="command-control" id="largeSlider" type="text" data-slider-min="0" data-slider-max="100"
+                    data-slider-step="1" data-slider-value="0" data-slider-tooltip="hide">
+
+                <label class="form-label mt-3" for="smallSlider">Small basin valve: <output
+                        id="smallValveValue">0</output>%</label>
+                <input class="command-control" id="smallSlider" type="text" data-slider-min="0" data-slider-max="100"
+                    data-slider-step="1" data-slider-value="0" data-slider-tooltip="hide">
+
+                <label class="form-label mt-3" for="hotSlider">Hot water valve: <output
+                        id="hotValveValue">0</output>%</label>
+                <input class="command-control" id="hotSlider" type="text" data-slider-min="0" data-slider-max="100"
+                    data-slider-step="1" data-slider-value="0" data-slider-tooltip="hide">
+
+                <label class="form-label mt-3" for="coldSlider">Cold water valve: <output
+                        id="coldValveValue">0</output>%</label>
+                <input class="command-control" id="coldSlider" type="text" data-slider-min="0" data-slider-max="100"
+                    data-slider-step="1" data-slider-value="0" data-slider-tooltip="hide">
+            </section>
+
+            <!-- =======================[ ON/OFF (SOLENOIDS AND PUMPS) ]=======================-->
+            <section class="card p-3 mb-3" aria-labelledby="solenoid-heading">
+                <h2 class="h4" id="solenoid-heading">Solenoid Valves</h2>
+
+                <div class="mb-3">
+                    <label class="form-label" for="hotSolenoid">Hot solenoid</label>
+                    <input class="command-control" type="checkbox" id="hotSolenoid" data-toggle="toggle"
+                        data-onlabel="ON" data-offlabel="OFF" data-onstyle="success" data-offstyle="danger"
+                        onchange="sendCommand('VALVEEEC', this.checked ? 'on' : 'off')">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="coldSolenoid">Cold solenoid</label>
+                    <input class="command-control" type="checkbox" id="coldSolenoid" data-toggle="toggle"
+                        data-onlabel="ON" data-offlabel="OFF" data-onstyle="success" data-offstyle="danger"
+                        onchange="sendCommand('VALVEEEF', this.checked ? 'on' : 'off')">
+                </div>
+            </section>
+
+            <section class="card p-3 mb-3" aria-labelledby="pump-heading">
+                <h2 class="h4" id="pump-heading">Pump</h2>
+                <div class="mb-3">
+                    <label class="form-label" for="pump">Pump power</label>
+                    <input class="command-control" type="checkbox" id="pump" data-toggle="toggle" data-onlabel="ON"
+                        data-offlabel="OFF" data-onstyle="success" data-offstyle="danger"
+                        onchange="sendCommand('POMPE', this.checked ? 'on' : 'off')">
+                </div>
+            </section>
+        </main>
+
+        <%- include('../partials/footer.ejs') %>
+    </div>
+
+    <%- include('../partials/scripts.ejs') %>
+
+
+
+
+
+
+    <script>
+        function setupSlider(sliderId, valueId, command) {
+            var slider = new Slider(sliderId);
+
+            slider.on("change", function (event) {
+                document.getElementById(valueId).textContent = event.newValue;
+            });
+
+            slider.on("slideStop", function (value) {
+                sendCommand(command, value);
+            });
+
+            return slider;
+        }
+
+
+        var largeValve = setupSlider("#largeSlider", "largeValveValue", "VALVEGB");
+        var smallValve = setupSlider("#smallSlider", "smallValveValue", "VALVEPB");
+        var hotValve = setupSlider("#hotSlider", "hotValveValue", "VALVEEC");
+        var coldValve = setupSlider("#coldSlider", "coldValveValue", "VALVEEF");
+
+
+        function updateMode(mode) {
+
+            let auto = 0
+            if (mode == "auto")
+                auto = 1
+
+
+            if (auto) {
+                document.getElementById("pidControls").disabled = false;
+                largeValve.disable();
+                smallValve.disable();
+                hotValve.disable();
+                coldValve.disable();
+                document.getElementById("hotSolenoid").bootstrapToggle("disable");
+                document.getElementById("coldSolenoid").bootstrapToggle("disable");
+
+                document.getElementById("mode").bootstrapToggle("on", true);
+            }
+
+            else {
+                document.getElementById("pidControls").disabled = true;
+                largeValve.enable();
+                smallValve.enable();
+                hotValve.enable();
+                coldValve.enable();
+                document.getElementById("hotSolenoid").bootstrapToggle("enable");
+                document.getElementById("coldSolenoid").bootstrapToggle("enable");
+
+                document.getElementById("mode").bootstrapToggle("off", true);
+            }
+
+        }
+    </script>
+</body>
+
+</html>

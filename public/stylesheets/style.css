@@ -1,0 +1,36 @@
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+footer {
+    margin-top: auto;
+}
+
+body > .container {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.slider.slider-horizontal {
+    width: 100%;
+}
+
+.slider-selection {
+    background: steelblue;
+}
+
+.slider-handle {
+    background: steelblue;
+}
