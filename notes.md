@@ -1,0 +1,1 @@
+Mosquitto Launch & "C:\Program Files\mosquitto\mosquitto.exe" -c "$env:USERPROFILE\ram.conf" -v

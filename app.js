@@ -17,6 +17,37 @@ app.use(express.static('./public'));                // Serve static files from t
 app.use(express.json());                            // Middleware to parse incoming JSON requests
 app.use(express.urlencoded({ extended: false }));   // Middleware to parse incoming URL-encoded requests
 
+//=====================[ CAMERA STREAMING (developped by GPT-6 Luna)]==========================
+const { spawn } = require("node:child_process");
+const { mkdirSync } = require("node:fs");
+
+require("dotenv").config();// Load environment variables from a .env file
+const cameraUrl = process.env.CAMERA_RTSP_URL;// get camera URL from .env file
+
+if (cameraUrl) {
+    mkdirSync("camera-stream", { recursive: true });
+
+    const ffmpeg = spawn("ffmpeg", [
+        "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
+        "-rtsp_transport", "tcp", "-i", cameraUrl,
+        "-an", "-c:v", "libx264", "-preset", "veryfast",
+        "-pix_fmt", "yuv420p",
+        "-force_key_frames", "expr:gte(t,n_forced*2)",
+        "-f", "hls", "-hls_time", "2", "-hls_list_size", "4",
+        "-hls_flags", "delete_segments",
+        "camera-stream/live.m3u8"
+    ], { stdio: "ignore", windowsHide: true });
+
+    ffmpeg.on("error", (err) => {
+        console.error("Could not start FFmpeg:", err.code);
+    });
+
+    ffmpeg.on("exit", (code) => {
+        if (code) console.error("FFmpeg stopped with exit code", code);
+    });
+
+    process.on("exit", () => ffmpeg.kill());
+}
 
 //=====================[ Session Configuration ]==========================
 
@@ -58,6 +89,7 @@ app.use(require('./routes/journal'));               // Use the routes defined in
 app.use(require('./routes/adminEdit'));             // Use the routes defined in the 'adminEdit' module
 app.use(require('./routes/contacts'));              // Use the routes defined in the 'contacts' module
 
+app.use("/camera", express.static("camera-stream"));// Serve the camera stream files statically from the 'camera-stream' directory
 
 app.use(function (req, res, next) {                 // 404 handler
     res.status(404)

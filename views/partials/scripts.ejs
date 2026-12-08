@@ -21,17 +21,39 @@
 <script>
     var socket = io();//establish browser - server connection
 
-
     //READ ===========>> [ Server ===(socket)===> Client(RECEIVED) ]
-    socket.on("ramRead", function (data) {
+    socket.on("ramRead", function (mqttMessage) {
 
-        if (data.state == "MODE" && typeof updateMode === "function")//check if updateMode function exists (only in commands.ejs Throws and error in states because its not defined there)
-            updateMode(data.stateValue);
-        
-        let pageElement = document.getElementById(data.state);
+        if (mqttMessage.topic == "MODE" && typeof updateMode === "function")//check if updateMode function exists (only in commands.ejs Throws and error in states because its not defined there)
+            updateMode(mqttMessage.data);
+
+        if (mqttMessage.topic.startsWith("ALR_") && String(mqttMessage.data).trim() === "ON" && window.location.pathname !== "/editAlarms") {
+            window.location.replace("/editAlarms");
+        }
+
+        let pageElement = document.getElementById(mqttMessage.topic);
 
         if (pageElement) {
-            pageElement.textContent = data.stateValue;//modify states.ejs directly via ID
+            pageElement.textContent = mqttMessage.data;//modify states.ejs directly via ID
+
+            if (mqttMessage.topic.startsWith("ALR_")) {
+                const isActive = String(mqttMessage.data).trim().toUpperCase() === "ON";
+                pageElement.classList.toggle("bg-danger", isActive);
+                pageElement.classList.toggle("bg-secondary", !isActive);
+                pageElement.classList.toggle("alarm-status-active", isActive);
+
+                const alarmRow = pageElement.closest("tr");
+                if (alarmRow) {
+                    alarmRow.classList.toggle("table-danger", isActive);
+                }
+
+                const acknowledgeButton = document.getElementById("ack-" + mqttMessage.topic);
+                if (acknowledgeButton) {
+                    acknowledgeButton.disabled = !isActive;
+                    acknowledgeButton.classList.toggle("btn-warning", isActive);
+                    acknowledgeButton.classList.toggle("btn-outline-primary", !isActive);
+                }
+            }
         }
     });
 

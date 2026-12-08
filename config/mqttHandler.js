@@ -31,8 +31,8 @@ module.exports = function (server) {
         //READ ===========>> [ SERVER(SEND) ===(socket)===> Client ]
         if (topic.startsWith("RAM/PANNEAU/ETATS/") || topic.startsWith("RAM/POWERMETER/ETATS/") || topic.startsWith("RAM/ALARMES/ETATS/")) {
             io.emit("ramRead", {                //received by scripts.ejs
-                state: topic.split("/").pop(),
-                stateValue: message.toString()
+                topic: topic.split("/").pop(),
+                data: message.toString()
             });
         }
     });
