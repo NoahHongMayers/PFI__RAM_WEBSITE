@@ -7,95 +7,158 @@
     <div class="container">
         <%- include('../partials/header.ejs') %>
 
-        <main class="mt-4">
-            <h1>RAM Control Panel</h1>
+        <main class="ram-panel my-3">
+            <h1 class="h3 fw-bold mb-3">RAM Control Panel</h1>
 
-            <!-- =======================[ MODE SELECT ]=======================-->
-            <section class="card p-3 mb-3" aria-labelledby="operating-mode-heading">
-                <h2 class="h4" id="operating-mode-heading">Operating Mode</h2>
-                <div class="mb-3">
-                    <label class="form-label" for="mode">Mode</label>
-                    <input class="command-control" type="checkbox" id="mode" data-toggle="toggle" data-onlabel="AUTO"
-                        data-offlabel="MANUAL" data-onstyle="success" data-offstyle="warning" data-width="150"
-                        onchange="sendCommand('MODE', this.checked ? 'auto' : 'manuel')">
-                </div>
-            </section>
+            <!-- ==================== OPERATING MODE AND PUMP ==================== -->
+            <div class="row g-2 mb-2">
 
-            <!-- =======================[ PID ]=======================-->
-
-            <fieldset id="pidControls" class="card p-3 mb-3" disabled>
-
-                <section class="card p-3 mb-3" aria-labelledby="setpoints-heading">
-                    <h2 class="h4" id="setpoints-heading">PID Setpoints</h2>
-
-                    <label class="form-label" for="largeSetpoint">Large basin level (%)</label>
-                    <input class="command-control form-control mb-2" id="largeSetpoint" type="number" min="0" max="100"
-                        onchange="sendCommand('CONSNIVGB', this.value)">
-
-                    <label class="form-label" for="smallSetpoint">Small basin level (%)</label>
-                    <input class="command-control form-control mb-2" id="smallSetpoint" type="number" min="0" max="100"
-                        onchange="sendCommand('CONSNIVPB', this.value)">
-
-                    <label class="form-label" for="temperatureSetpoint">Small basin temperature (°C)</label>
-                    <input class="command-control form-control mb-2" id="temperatureSetpoint" type="number" min="0"
-                        max="100" onchange="sendCommand('CONSTMPPB', this.value)">
-                </section>
-
-            </fieldset>
-
-            <!-- =======================[ MANUAL CONTROL ]=======================-->
-            <section class="card p-3 mb-3" aria-labelledby="manual-valves-heading">
-                <h2 class="h4" id="manual-valves-heading">Manual Valve Controls</h2>
-
-                <label class="form-label" for="largeSlider">Large basin valve: <output
-                        id="largeValveValue">0</output>%</label>
-                <input class="command-control" id="largeSlider" type="text" data-slider-min="0" data-slider-max="100"
-                    data-slider-step="1" data-slider-value="0" data-slider-tooltip="hide">
-
-                <label class="form-label mt-3" for="smallSlider">Small basin valve: <output
-                        id="smallValveValue">0</output>%</label>
-                <input class="command-control" id="smallSlider" type="text" data-slider-min="0" data-slider-max="100"
-                    data-slider-step="1" data-slider-value="0" data-slider-tooltip="hide">
-
-                <label class="form-label mt-3" for="hotSlider">Hot water valve: <output
-                        id="hotValveValue">0</output>%</label>
-                <input class="command-control" id="hotSlider" type="text" data-slider-min="0" data-slider-max="100"
-                    data-slider-step="1" data-slider-value="0" data-slider-tooltip="hide">
-
-                <label class="form-label mt-3" for="coldSlider">Cold water valve: <output
-                        id="coldValveValue">0</output>%</label>
-                <input class="command-control" id="coldSlider" type="text" data-slider-min="0" data-slider-max="100"
-                    data-slider-step="1" data-slider-value="0" data-slider-tooltip="hide">
-            </section>
-
-            <!-- =======================[ ON/OFF (SOLENOIDS AND PUMPS) ]=======================-->
-            <section class="card p-3 mb-3" aria-labelledby="solenoid-heading">
-                <h2 class="h4" id="solenoid-heading">Solenoid Valves</h2>
-
-                <div class="mb-3">
-                    <label class="form-label" for="hotSolenoid">Hot solenoid</label>
-                    <input class="command-control" type="checkbox" id="hotSolenoid" data-toggle="toggle"
-                        data-onlabel="ON" data-offlabel="OFF" data-onstyle="success" data-offstyle="danger"
-                        onchange="sendCommand('VALVEEEC', this.checked ? 'on' : 'off')">
+                <!-- Operating mode switch: sends MODE with "auto" or "manuel" -->
+                <div class="col-sm-6">
+                    <div class="ram-status">
+                        <label for="mode" class="fw-bold">Operating mode</label>
+                        <input id="mode" class="command-control" type="checkbox" data-toggle="toggle" data-width="125"
+                            data-onlabel="AUTO" data-offlabel="MANUAL" data-onstyle="primary" data-offstyle="warning"
+                            onchange="sendCommand('ram','MODE', this.checked ? 'auto' : 'manuel')">
+                    </div>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label" for="coldSolenoid">Cold solenoid</label>
-                    <input class="command-control" type="checkbox" id="coldSolenoid" data-toggle="toggle"
-                        data-onlabel="ON" data-offlabel="OFF" data-onstyle="success" data-offstyle="danger"
-                        onchange="sendCommand('VALVEEEF', this.checked ? 'on' : 'off')">
+                <!-- Water pump switch: sends POMPE with "on" or "off" -->
+                <div class="col-sm-6">
+                    <div class="ram-status">
+                        <label for="pump" class="fw-bold">Water pump</label>
+                        <input id="pump" class="command-control" type="checkbox" data-toggle="toggle" data-width="100"
+                            data-onlabel="ON" data-offlabel="OFF" data-onstyle="success" data-offstyle="secondary"
+                            onchange="sendCommand('ram','POMPE', this.checked ? 'on' : 'off')">
+                    </div>
                 </div>
-            </section>
+            </div>
 
-            <section class="card p-3 mb-3" aria-labelledby="pump-heading">
-                <h2 class="h4" id="pump-heading">Pump</h2>
-                <div class="mb-3">
-                    <label class="form-label" for="pump">Pump power</label>
-                    <input class="command-control" type="checkbox" id="pump" data-toggle="toggle" data-onlabel="ON"
-                        data-offlabel="OFF" data-onstyle="success" data-offstyle="danger"
-                        onchange="sendCommand('POMPE', this.checked ? 'on' : 'off')">
+            <div class="row g-2">
+
+                <!-- ==================== PID SETPOINTS ==================== -->
+                <div class="col-md-5">
+                    <section class="ram-card h-100" aria-labelledby="setpoints-heading">
+                        <h2 id="setpoints-heading" class="ram-heading">PID Setpoints</h2>
+
+                        <!-- updateMode() enables this group in automatic mode. -->
+                        <fieldset id="pidControls" class="p-3" disabled>
+
+                            <!-- Large basin level setpoint: CONSNIVGB -->
+                            <div class="ram-setpoint">
+                                <label for="largeSetpoint">Large basin level (%)</label>
+                                <input id="largeSetpoint" type="number" min="0" max="100"
+                                    class="command-control form-control form-control-sm"
+                                    onchange="sendCommand('ram','CONSNIVGB', this.value)">
+                            </div>
+
+                            <!-- Small basin level setpoint: CONSNIVPB -->
+                            <div class="ram-setpoint">
+                                <label for="smallSetpoint">Small basin level (%)</label>
+                                <input id="smallSetpoint" type="number" min="0" max="100"
+                                    class="command-control form-control form-control-sm"
+                                    onchange="sendCommand('ram','CONSNIVPB', this.value)">
+                            </div>
+
+                            <!-- Small basin temperature setpoint: CONSTMPPB -->
+                            <div class="ram-setpoint">
+                                <label for="temperatureSetpoint">Small basin temperature (°C)</label>
+                                <input id="temperatureSetpoint" type="number" min="0" max="100"
+                                    class="command-control form-control form-control-sm"
+                                    onchange="sendCommand('ram','CONSTMPPB', this.value)">
+                            </div>
+
+                        </fieldset>
+                    </section>
                 </div>
-            </section>
+
+                <!-- ==================== VALVES AND SOLENOIDS ==================== -->
+                <div class="col-md-7">
+                    <section class="ram-card" aria-labelledby="valves-heading">
+                        <h2 id="valves-heading" class="ram-heading">Manual Valves</h2>
+
+                        <div class="px-3">
+
+                            <!-- Large basin slider: largeValveValue shows its opening; slideStop sends VALVEGB. -->
+                            <div class="ram-valve">
+                                <label for="largeSlider">Large basin</label>
+                                <div class="ram-slider">
+                                    <input id="largeSlider" class="command-control" type="text" data-slider-min="0"
+                                        data-slider-max="100" data-slider-step="1" data-slider-value="0"
+                                        data-slider-tooltip="hide">
+                                </div>
+                                <span class="ram-value">
+                                    <output id="largeValveValue" for="largeSlider">0</output>%
+                                </span>
+                            </div>
+
+                            <!-- Small basin slider: slideStop sends VALVEPB. -->
+                            <div class="ram-valve">
+                                <label for="smallSlider">Small basin</label>
+                                <div class="ram-slider">
+                                    <input id="smallSlider" class="command-control" type="text" data-slider-min="0"
+                                        data-slider-max="100" data-slider-step="1" data-slider-value="0"
+                                        data-slider-tooltip="hide">
+                                </div>
+                                <span class="ram-value">
+                                    <output id="smallValveValue" for="smallSlider">0</output>%
+                                </span>
+                            </div>
+
+                            <!-- Hot water slider: slideStop sends VALVEEC (0–100%). -->
+                            <div class="ram-valve">
+                                <label for="hotSlider">Hot water</label>
+                                <div class="ram-slider">
+                                    <input id="hotSlider" class="command-control" type="text" data-slider-min="0"
+                                        data-slider-max="100" data-slider-step="1" data-slider-value="0"
+                                        data-slider-tooltip="hide">
+                                </div>
+                                <span class="ram-value">
+                                    <output id="hotValveValue" for="hotSlider">0</output>%
+                                </span>
+                            </div>
+
+                            <!-- Cold water slider: slideStop sends VALVEEF (0–100%). -->
+                            <div class="ram-valve">
+                                <label for="coldSlider">Cold water</label>
+                                <div class="ram-slider">
+                                    <input id="coldSlider" class="command-control" type="text" data-slider-min="0"
+                                        data-slider-max="100" data-slider-step="1" data-slider-value="0"
+                                        data-slider-tooltip="hide">
+                                </div>
+                                <span class="ram-value">
+                                    <output id="coldValveValue" for="coldSlider">0</output>%
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <!-- ==================== ON/OFF INLET SOLENOIDS ==================== -->
+                        <div class="ram-solenoids">
+
+                            <!-- Hot water inlet switch: VALVEEEC -->
+                            <div>
+                                <label for="hotSolenoid">Hot solenoid</label>
+                                <input id="hotSolenoid" class="command-control" type="checkbox" data-toggle="toggle"
+                                    data-size="sm" data-onlabel="ON" data-offlabel="OFF" data-onstyle="success"
+                                    data-offstyle="secondary"
+                                    onchange="sendCommand('ram','VALVEEEC', this.checked ? 'on' : 'off')">
+                            </div>
+
+                            <!-- Cold water inlet switch: VALVEEEF -->
+                            <div>
+                                <label for="coldSolenoid">Cold solenoid</label>
+                                <input id="coldSolenoid" class="command-control" type="checkbox" data-toggle="toggle"
+                                    data-size="sm" data-onlabel="ON" data-offlabel="OFF" data-onstyle="success"
+                                    data-offstyle="secondary"
+                                    onchange="sendCommand('ram','VALVEEEF', this.checked ? 'on' : 'off')">
+                            </div>
+
+                        </div>
+                    </section>
+                </div>
+
+            </div>
         </main>
 
         <%- include('../partials/footer.ejs') %>
@@ -109,6 +172,7 @@
 
 
     <script>
+
         function setupSlider(sliderId, valueId, command) {
             var slider = new Slider(sliderId);
 
@@ -117,7 +181,7 @@
             });
 
             slider.on("slideStop", function (value) {
-                sendCommand(command, value);
+                sendCommand('ram', command, value);
             });
 
             return slider;

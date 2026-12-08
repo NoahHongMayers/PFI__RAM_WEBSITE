@@ -20,21 +20,25 @@
 
         <main class="mt-4">
 
+            <h1 class="h3 mb-3">
+                Welcome to the RAM <span class="text-primary">WEB</span> User Interface
+            </h1>
+
             <% switch (accessLevel) {
             case 0: %>
-            <p>Access: Guest</p>
+            <p>Your Access Level: Guest</p>
             <% break;
 
             case 1: %>
-            <p>Access: Operator</p>
+            <p>Your Access Level: Operator</p>
             <% break;
 
             case 2: %>
-            <p>Access: Foreman</p>
+            <p>Your Access Level: Foreman</p>
             <% break;
 
             case 3: %>
-            <p>Access: Administrator</p>
+            <p>Your Access Level: Administrator</p>
             <% break;
         } %>
 

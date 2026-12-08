@@ -7,6 +7,6 @@
  */
 
 var mqtt = require('mqtt');
-var client = mqtt.connect('mqtt://127.0.0.1:1883');//create mqtt client object
+var client = mqtt.connect('mqtt://192.168.0.61:1883');//create mqtt client object
 
 module.exports = client;//export as client

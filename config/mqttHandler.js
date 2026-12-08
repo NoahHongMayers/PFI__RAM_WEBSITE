@@ -17,6 +17,7 @@ module.exports = function (server) {
     mqttClient.on("connect", function () {
 
         mqttClient.subscribe("RAM/PANNEAU/ETATS/#");
+        mqttClient.subscribe("RAM/POWERMETER/ETATS/#");
         mqttClient.subscribe("RAM/ALARMES/ETATS/#");
 
         console.log("MQTT connected");
@@ -28,7 +29,7 @@ module.exports = function (server) {
     mqttClient.on("message", function (topic, message) {
 
         //READ ===========>> [ SERVER(SEND) ===(socket)===> Client ]
-        if (topic.startsWith("RAM/PANNEAU/ETATS/")) {
+        if (topic.startsWith("RAM/PANNEAU/ETATS/") || topic.startsWith("RAM/POWERMETER/ETATS/") || topic.startsWith("RAM/ALARMES/ETATS/")) {
             io.emit("ramRead", {                //received by scripts.ejs
                 state: topic.split("/").pop(),
                 stateValue: message.toString()
@@ -45,6 +46,18 @@ module.exports = function (server) {
 
             //WRITE ===========> [ Server(SEND) ===(MQTT)===> RAM Panel]
             mqttClient.publish("RAM/PANNEAU/CMD/" + data.command, data.value);
+        });
+
+        socket.on("alarmWrite", function (data) {
+
+            //WRITE ===========> [ Server(SEND) ===(MQTT)===> RAM Panel]
+            mqttClient.publish("RAM/ALARMES/CMD/" + data.command, data.value);
+        });
+
+        socket.on("write", function (data) {
+
+            //WRITE ===========> [ Server(SEND) ===(MQTT)===> RAM Panel]
+            mqttClient.publish("RAM/" + data.command, data.value);
         });
     });
 

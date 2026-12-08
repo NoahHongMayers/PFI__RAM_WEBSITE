@@ -3,26 +3,103 @@
 
 <%- include('../partials/head.ejs') %>
 
+
 <body>
     <div class="container">
         <%- include('../partials/header.ejs') %>
 
-        <main class="mt-4">
-            <h1>RAM States</h1>
+        <%
+    const sections = [
+        {
+            title: 'Basins',
+            rows: [
+                ['Large basin level',       'NIVGB', '%'],
+                ['Small basin level',       'NIVPB', '%'],
+                ['Small basin temperature', 'TMPPB', '°C']
+            ]
+        },
+        {
+            title: 'Valves',
+            rows: [
+                ['Large basin valve',     'VALVEGB',  '%'],
+                ['Small basin valve',     'VALVEPB',  '%'],
+                ['Cold water valve',      'VALVEEF',  '%'],
+                ['Hot water valve',       'VALVEEC',  '%'],
+                ['Cold water solenoid',   'VALVEEEF', ''],
+                ['Hot water solenoid',    'VALVEEEC', '']
+            ]
+        },
+        {
+            title: 'Power Meter',
+            rows: [
+                ['Voltage A–N',  'VAN', 'V'],
+                ['Voltage B–N',  'VBN', 'V'],
+                ['Voltage A–B',  'VAB', 'V'],
+                ['Current A',    'IA',  'A'],
+                ['Current B',    'IB',  'A'],
+                ['Active power', 'KW',  'kW'],
+                ['Energy',       'KWH', 'kWh'],
+                ['Power factor', 'FP',  '']
+            ]
+        }
+    ];
+%>
 
-            <p>Large basin level: <span id="NIVGB">--</span>%</p>
-            <p>Small basin level: <span id="NIVPB">--</span>%</p>
-            <p>Temperature: <span id="TMPPB">--</span>°C</p>
-            <p>Large valve: <span id="VALVEGB">--</span>%</p>
-            <p>Small valve: <span id="VALVEPB">--</span>%</p>
-            <p>Mode: <span id="MODE">--</span></p>
+        <main class="mt-4 mb-5">
+            <header class="d-flex flex-wrap align-items-center justify-content-between
+                   gap-3 border-bottom pb-3 mb-4">
+                <h1 class="h2 mb-0">RAM States</h1>
 
+                <div class="d-flex gap-3">
+                    <div>
+                        <div class="small text-muted mb-1">Mode</div>
+                        <span id="MODE" class="badge bg-secondary fs-5 px-3 py-2 text-uppercase">--</span>
+                    </div>
+                    <div>
+                        <div class="small text-muted mb-1">Water pump</div>
+                        <span id="POMPE" class="badge bg-secondary fs-5 px-3 py-2 text-uppercase">--</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="row g-4">
+                <% for (const section of sections) { %>
+                <section class="col-12 col-md-6 col-xl-4">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-dark text-white py-3">
+                            <h2 class="h5 mb-0"><%= section.title %></h2>
+                        </div>
+
+                        <dl class="list-group list-group-flush mb-0">
+                            <% for (const [label, id, unit] of section.rows) { %>
+                            <div class="list-group-item d-flex align-items-baseline
+                                        justify-content-between gap-3 py-3">
+                                <dt class="fw-normal"><%= label %></dt>
+                                <dd class="mb-0 text-end text-nowrap">
+                                    <span id="<%= id %>" class="fw-bold font-monospace">--</span>
+                                    <small class="text-muted"><%= unit %></small>
+                                </dd>
+                            </div>
+                            <% } %>
+                        </dl>
+                    </div>
+                </section>
+                <% } %>
+            </div>
         </main>
 
         <%- include('../partials/footer.ejs') %>
     </div>
 
     <%- include('../partials/scripts.ejs') %>
+
+    <script>
+        socket.on("connect", function () {
+            console.log("Connected to server via Socket.IO");
+            sendCommand('root', 'REQUEST', '1');//send REQUEST TOPIC (RAM/REQUEST)
+        });
+    </script>
+
 </body>
 
 </html>

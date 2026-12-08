@@ -25,7 +25,7 @@
     //READ ===========>> [ Server ===(socket)===> Client(RECEIVED) ]
     socket.on("ramRead", function (data) {
 
-        if(data.state == "MODE")
+        if (data.state == "MODE" && typeof updateMode === "function")//check if updateMode function exists (only in commands.ejs Throws and error in states because its not defined there)
             updateMode(data.stateValue);
         
         let pageElement = document.getElementById(data.state);
@@ -36,10 +36,22 @@
     });
 
     //WRITE ==============>> [ Client(SEND) ===(socket)===> Server ]
-    function sendCommand(command, commandValue) {
-        socket.emit("ramWrite", {//received by server app.js
+    function sendCommand(type, command, commandValue) {
+        let event;
+
+        if (type === "alarm") {
+            event = "alarmWrite";
+        } else if (type === "ram") {
+            event = "ramWrite";
+        } else if (type === "root") {
+            event = "write";
+        } else {
+            throw new Error("Unknown command type: " + type);
+        }
+
+        socket.emit(event, {
             command: command,
-            value: commandValue.toString()
+            value: String(commandValue)
         });
     }
 

@@ -34,3 +34,82 @@ main {
 .slider-handle {
     background: steelblue;
 }
+
+
+.ram-panel {
+    color: #20313d;
+}
+
+.ram-status,
+.ram-card {
+    background: white;
+    border: 1px solid #ccd6dc;
+    border-radius: 10px;
+}
+
+.ram-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background: #edf3f5;
+}
+
+.ram-heading {
+    margin: 0;
+    padding: 10px 16px;
+    border-radius: 9px 9px 0 0;
+    background: #243c49;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.ram-setpoint {
+    display: grid;
+    grid-template-columns: 1fr 5rem;
+    align-items: center;
+    gap: 10px;
+}
+
+.ram-setpoint + .ram-setpoint {
+    margin-top: 12px;
+}
+
+.ram-valve {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr) 3rem;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+}
+
+.ram-valve + .ram-valve {
+    border-top: 1px solid #edf0f2;
+}
+
+.ram-slider .slider.slider-horizontal {
+    width: 100%;
+}
+
+.ram-value {
+    text-align: right;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.ram-solenoids,
+.ram-solenoids > div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ram-solenoids {
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    border-top: 1px solid #ccd6dc;
+}

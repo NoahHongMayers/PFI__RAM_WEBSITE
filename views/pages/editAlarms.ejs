@@ -7,8 +7,224 @@
     <div class="container">
         <%- include('../partials/header.ejs') %>
 
-        <main class="mt-4">
-            <h1><%= title %></h1>
+        <main class="my-4">
+            <h1 class="h2 mb-4"><%= title %></h1>
+
+            <!-- ==================== LEVEL ALARM SETTINGS ==================== -->
+            <section class="mb-4" aria-labelledby="settings-heading">
+                <h2 id="settings-heading" class="h5 mb-3">Level alarm settings</h2>
+
+                <div class="row g-3">
+
+                    <!-- LARGE BASIN SETTINGS -->
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <h3 class="card-header h6 bg-dark text-white py-3">
+                                Large basin
+                            </h3>
+
+                            <div class="card-body">
+                                <!-- Large basin: high level limit (%) -->
+                                <div class="mb-3">
+                                    <label for="NIVLHGB" class="form-label">High level limit</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="number" id="NIVLHGB" class="form-control alarm-setting"
+                                               min="0" max="100" step="1" required placeholder="--"
+                                               onchange="sendCommand('alarm', 'NIVLHGB', this.value)">
+                                        <span class="input-group-text">%</span>
+                                    </div>
+                                </div>
+
+                                <!-- Large basin: time above the limit before sending ON -->
+                                <div class="mb-3">
+                                    <label for="TGNIVGB" class="form-label">Generation delay (TG)</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="number" id="TGNIVGB" class="form-control alarm-setting"
+                                               onchange="sendCommand('alarm', 'TGNIVGB', this.value)"
+                                               min="0" step="1" required placeholder="--" >
+                                        <span class="input-group-text">s</span>
+                                    </div>
+                                </div>
+
+                                <!-- Large basin: time after ACK before repeating an active alarm -->
+                                <div>
+                                    <label for="TRNIVGB" class="form-label">Repeat delay after ACK (TR)</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="number" id="TRNIVGB" class="form-control alarm-setting"
+                                               onchange="sendCommand('alarm', 'TRNIVGB', this.value)"
+                                               min="0" step="1" required placeholder="--" >
+                                        <span class="input-group-text">s</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SMALL BASIN SETTINGS -->
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <h3 class="card-header h6 bg-dark text-white py-3">
+                                Small basin
+                            </h3>
+
+                            <div class="card-body">
+                                <!-- Small basin: high level limit (%) -->
+                                <div class="mb-3">
+                                    <label for="NIVLHPB" class="form-label">High level limit</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="number" id="NIVLHPB" class="form-control alarm-setting"
+                                               onchange="sendCommand('alarm', 'NIVLHPB', this.value)"
+                                               min="0" max="100" step="1" required placeholder="--">
+                                        <span class="input-group-text">%</span>
+                                    </div>
+                                </div>
+
+                                <!-- Small basin: time above the limit before sending ON -->
+                                <div class="mb-3">
+                                    <label for="TGNIVPB" class="form-label">Generation delay (TG)</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="number" id="TGNIVPB" class="form-control alarm-setting"
+                                               onchange="sendCommand('alarm', 'TGNIVPB', this.value)"
+                                               min="0" step="1" required placeholder="--">
+                                        <span class="input-group-text">s</span>
+                                    </div>
+                                </div>
+
+                                <!-- Small basin: time after ACK before repeating an active alarm -->
+                                <div>
+                                    <label for="TRNIVPB" class="form-label">Repeat delay after ACK (TR)</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="number" id="TRNIVPB" class="form-control alarm-setting"
+                                               onchange="sendCommand('alarm', 'TRNIVPB', this.value)"
+                                               min="0" step="1" required placeholder="--">
+                                        <span class="input-group-text">s</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ==================== ALARM ACKNOWLEDGEMENTS ==================== -->
+            <section class="card" aria-labelledby="alarms-heading">
+                <h2 id="alarms-heading" class="card-header h5 bg-dark text-white py-3">
+                    Alarm acknowledgements
+                </h2>
+
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col">Alarm</th>
+                                <th scope="col">Status</th>
+                                <th scope="col" class="text-end">Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <!-- Each span displays the status. Its matching button starts disabled. -->
+
+                            <!-- Large basin overflow: status and ACK button -->
+                            <tr>
+                                <th scope="row" class="fw-normal">Large basin overflow</th>
+                                <td>
+                                    <span id="ALR_GB_OVF" class="badge bg-secondary">Unknown</span>
+                                </td>
+                                <td class="text-end">
+                                    <button type="button" id="ack-ALR_GB_OVF"
+                                            class="btn btn-sm btn-outline-primary alarm-ack"
+                                            data-topic="RAM/ALARMES/ETATS/ALR_GB_OVF"
+                                            aria-label="Acknowledge large basin overflow" disabled>
+                                        Acknowledge
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- Small basin overflow: status and ACK button -->
+                            <tr>
+                                <th scope="row" class="fw-normal">Small basin overflow</th>
+                                <td>
+                                    <span id="ALR_PB_OVF" class="badge bg-secondary">Unknown</span>
+                                </td>
+                                <td class="text-end">
+                                    <button type="button" id="ack-ALR_PB_OVF"
+                                            class="btn btn-sm btn-outline-primary alarm-ack"
+                                            data-topic="RAM/ALARMES/ETATS/ALR_PB_OVF"
+                                            aria-label="Acknowledge small basin overflow" disabled>
+                                        Acknowledge
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- Large basin above maximum level: status and ACK button -->
+                            <tr>
+                                <th scope="row" class="fw-normal">Large basin above maximum level</th>
+                                <td>
+                                    <span id="ALR_GB_NIV_MAX" class="badge bg-secondary">Unknown</span>
+                                </td>
+                                <td class="text-end">
+                                    <button type="button" id="ack-ALR_GB_NIV_MAX"
+                                            class="btn btn-sm btn-outline-primary alarm-ack"
+                                            data-topic="RAM/ALARMES/ETATS/ALR_GB_NIV_MAX"
+                                            aria-label="Acknowledge large basin high level" disabled>
+                                        Acknowledge
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- Small basin above maximum level: status and ACK button -->
+                            <tr>
+                                <th scope="row" class="fw-normal">Small basin above maximum level</th>
+                                <td>
+                                    <span id="ALR_PB_NIV_MAX" class="badge bg-secondary">Unknown</span>
+                                </td>
+                                <td class="text-end">
+                                    <button type="button" id="ack-ALR_PB_NIV_MAX"
+                                            class="btn btn-sm btn-outline-primary alarm-ack"
+                                            data-topic="RAM/ALARMES/ETATS/ALR_PB_NIV_MAX"
+                                            aria-label="Acknowledge small basin high level" disabled>
+                                        Acknowledge
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- Scale communication lost: status and ACK button -->
+                            <tr>
+                                <th scope="row" class="fw-normal">Scale communication lost</th>
+                                <td>
+                                    <span id="ALR_CNX_BAL" class="badge bg-secondary">Unknown</span>
+                                </td>
+                                <td class="text-end">
+                                    <button type="button" id="ack-ALR_CNX_BAL"
+                                            class="btn btn-sm btn-outline-primary alarm-ack"
+                                            data-topic="RAM/ALARMES/ETATS/ALR_CNX_BAL"
+                                            aria-label="Acknowledge scale communication loss" disabled>
+                                        Acknowledge
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- Power meter communication lost: status and ACK button -->
+                            <tr>
+                                <th scope="row" class="fw-normal">Power meter communication lost</th>
+                                <td>
+                                    <span id="ALR_CNX_POW" class="badge bg-secondary">Unknown</span>
+                                </td>
+                                <td class="text-end">
+                                    <button type="button" id="ack-ALR_CNX_POW"
+                                            class="btn btn-sm btn-outline-primary alarm-ack"
+                                            data-topic="RAM/ALARMES/ETATS/ALR_CNX_POW"
+                                            aria-label="Acknowledge power meter communication loss" disabled>
+                                        Acknowledge
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
         </main>
 
         <%- include('../partials/footer.ejs') %>

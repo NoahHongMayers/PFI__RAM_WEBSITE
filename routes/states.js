@@ -18,6 +18,7 @@ router.get('/states', function (req, res) {
     }
 
     res.render('pages/states', { title: 'States' });
+    
 });
 
 module.exports = router;
