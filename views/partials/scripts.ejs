@@ -24,17 +24,34 @@
     //READ ===========>> [ Server ===(socket)===> Client(RECEIVED) ]
     socket.on("ramRead", function (mqttMessage) {
 
-        if (mqttMessage.topic == "MODE" && typeof updateMode === "function")//check if updateMode function exists (only in commands.ejs Throws and error in states because its not defined there)
-            updateMode(mqttMessage.data);
+        //update commands
+        if (typeof updateCommands === "function") {//if updateCommands function exists where its called (only in command.ejs)
+            updateCommands(mqttMessage.topic, mqttMessage.data);
+        }
+        //update alarms
+        if (typeof updateAlarms === "function") {//if updateAlarms function exists where its called (only in editAlarms.ejs)
+            updateAlarms(mqttMessage.topic, mqttMessage.data);
+        }
+        if (typeof updateMixer === "function" && mqttMessage.machine === "MELANGEUR") {//if updateMixer function exists where its called (only in mixer.ejs)
 
+            updateMixer(mqttMessage.topic, mqttMessage.data);
+        }
+        //redirect in case of alarm
         if (mqttMessage.topic.startsWith("ALR_") && String(mqttMessage.data).trim() === "ON" && window.location.pathname !== "/editAlarms") {
             window.location.replace("/editAlarms");
         }
 
-        let pageElement = document.getElementById(mqttMessage.topic);
+
+        let pageElement = document.getElementById(mqttMessage.topic);//topic is the ID
+
 
         if (pageElement) {
-            pageElement.textContent = mqttMessage.data;//modify states.ejs directly via ID
+
+            if (mqttMessage.topic == "POIDS" || mqttMessage.topic == "TARE")
+                pageElement.textContent = Number(mqttMessage.data).toFixed(2);
+            else
+                pageElement.textContent = mqttMessage.data;//modify states.ejs directly via ID
+
 
             if (mqttMessage.topic.startsWith("ALR_")) {
                 const isActive = String(mqttMessage.data).trim().toUpperCase() === "ON";
@@ -61,15 +78,23 @@
     function sendCommand(type, command, commandValue) {
         let event;
 
-        if (type === "alarm") {
+        if (type === "alarm")
             event = "alarmWrite";
-        } else if (type === "ram") {
+
+        else if (type === "ram")
             event = "ramWrite";
-        } else if (type === "root") {
+
+        else if (type === "mixer")
+            event = "mixerWrite"
+
+        else if (type === "root")
             event = "write";
-        } else {
-            throw new Error("Unknown command type: " + type);
-        }
+
+
+
+        else
+            printf("Unknown command type: " + type);
+
 
         socket.emit(event, {
             command: command,

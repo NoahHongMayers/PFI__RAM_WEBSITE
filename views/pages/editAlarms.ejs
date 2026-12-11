@@ -138,8 +138,7 @@
                                     <button type="button" id="ack-ALR_GB_OVF"
                                         class="btn btn-sm btn-outline-primary alarm-ack"
                                         data-topic="RAM/ALARMES/ETATS/ALR_GB_OVF"
-                                        aria-label="Acknowledge large basin overflow"
-                                        disabled
+                                        aria-label="Acknowledge large basin overflow" disabled
                                         onclick="sendCommand('root', 'ALARMES/ETATS/ALR_GB_OVF', 'ACK')">
                                         Acknowledge
                                     </button>
@@ -156,8 +155,7 @@
                                     <button type="button" id="ack-ALR_PB_OVF"
                                         class="btn btn-sm btn-outline-primary alarm-ack"
                                         data-topic="RAM/ALARMES/ETATS/ALR_PB_OVF"
-                                        aria-label="Acknowledge small basin overflow"
-                                        disabled
+                                        aria-label="Acknowledge small basin overflow" disabled
                                         onclick="sendCommand('root', 'ALARMES/ETATS/ALR_PB_OVF', 'ACK')">
                                         Acknowledge
                                     </button>
@@ -174,8 +172,7 @@
                                     <button type="button" id="ack-ALR_GB_NIV_MAX"
                                         class="btn btn-sm btn-outline-primary alarm-ack"
                                         data-topic="RAM/ALARMES/ETATS/ALR_GB_NIV_MAX"
-                                        aria-label="Acknowledge large basin high level"
-                                        disabled
+                                        aria-label="Acknowledge large basin high level" disabled
                                         onclick="sendCommand('root', 'ALARMES/ETATS/ALR_GB_NIV_MAX', 'ACK')">
                                         Acknowledge
                                     </button>
@@ -192,8 +189,7 @@
                                     <button type="button" id="ack-ALR_PB_NIV_MAX"
                                         class="btn btn-sm btn-outline-primary alarm-ack"
                                         data-topic="RAM/ALARMES/ETATS/ALR_PB_NIV_MAX"
-                                        aria-label="Acknowledge small basin high level"
-                                        disabled
+                                        aria-label="Acknowledge small basin high level" disabled
                                         onclick="sendCommand('root', 'ALARMES/ETATS/ALR_PB_NIV_MAX', 'ACK')">
                                         Acknowledge
                                     </button>
@@ -210,8 +206,7 @@
                                     <button type="button" id="ack-ALR_CNX_BAL"
                                         class="btn btn-sm btn-outline-primary alarm-ack"
                                         data-topic="RAM/ALARMES/ETATS/ALR_CNX_BAL"
-                                        aria-label="Acknowledge scale communication loss"
-                                        disabled
+                                        aria-label="Acknowledge scale communication loss" disabled
                                         onclick="sendCommand('root', 'ALARMES/ETATS/ALR_CNX_BAL', 'ACK')">
                                         Acknowledge
                                     </button>
@@ -228,8 +223,7 @@
                                     <button type="button" id="ack-ALR_CNX_POW"
                                         class="btn btn-sm btn-outline-primary alarm-ack"
                                         data-topic="RAM/ALARMES/ETATS/ALR_CNX_POW"
-                                        aria-label="Acknowledge power meter communication loss"
-                                        disabled
+                                        aria-label="Acknowledge power meter communication loss" disabled
                                         onclick="sendCommand('root', 'ALARMES/ETATS/ALR_CNX_POW', 'ACK')">
                                         Acknowledge
                                     </button>
@@ -251,6 +245,50 @@
             console.log("Connected to server via Socket.IO");
             sendCommand('root', 'REQUEST', '1');//send REQUEST TOPIC (RAM/REQUEST)
         });
+
+        function updateAlarms(topic, value) {
+
+            let pageElement = document.getElementById(topic);
+
+            if (!pageElement)
+                return;
+
+            // ==================== ALARM SETTINGS ====================
+
+            if (pageElement.classList.contains("alarm-setting")) {
+                pageElement.value = parseInt(value);
+                return;
+            }
+
+            // ==================== ALARM STATUS ====================
+
+            if (topic.startsWith("ALR_")) {
+
+                const isActive = String(value).trim() === "ON";
+
+                pageElement.textContent = value;
+
+                pageElement.classList.toggle("bg-danger", isActive);
+                pageElement.classList.toggle("bg-secondary", !isActive);
+                pageElement.classList.toggle("alarm-status-active", isActive);
+
+                // Highlight alarm row
+                const alarmRow = pageElement.closest("tr");
+
+                if (alarmRow) {
+                    alarmRow.classList.toggle("table-danger", isActive);
+                }
+
+                // Update acknowledgement button
+                const acknowledgeButton = document.getElementById("ack-" + topic);
+
+                if (acknowledgeButton) {
+                    acknowledgeButton.disabled = !isActive;
+                    acknowledgeButton.classList.toggle("btn-warning", isActive);
+                    acknowledgeButton.classList.toggle("btn-outline-primary", !isActive);
+                }
+            }
+        }
     </script>
 </body>
 

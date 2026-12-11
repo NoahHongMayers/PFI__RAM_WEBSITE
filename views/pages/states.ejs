@@ -41,7 +41,16 @@
                 ['Energy',       'KWH', 'kWh'],
                 ['Power factor', 'FP',  '']
             ]
+        },
+        {
+            title: 'Scale',
+            rows: [
+                ['Weight', 'POIDS', 'kg'],
+                ['Tare',   'TARE',  'kg'],
+                ['Unit',   'UNITE', '']
+            ]       
         }
+        
     ];
 %>
 
@@ -64,7 +73,7 @@
 
             <div class="row g-4">
                 <% for (const section of sections) { %>
-                <section class="col-12 col-md-6 col-xl-4">
+                <section class="col-12 col-md-6 col-xl-3">
                     <div class="card shadow-sm">
                         <div class="card-header bg-dark text-white py-3">
                             <h2 class="h5 mb-0"><%= section.title %></h2>

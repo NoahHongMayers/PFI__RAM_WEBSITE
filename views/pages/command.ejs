@@ -169,6 +169,11 @@
 
     <script>
 
+        socket.on("connect", function () {
+            console.log("Connected to server via Socket.IO");
+            sendCommand('root', 'REQUEST', '1');//send REQUEST TOPIC (RAM/REQUEST)
+        });
+
         function setupSlider(sliderId, valueId, command) {
             var slider = new Slider(sliderId);
 
@@ -177,6 +182,7 @@
             });
 
             slider.on("slideStop", function (value) {
+                console.log("Sending valve command:", command, value);
                 sendCommand('ram', command, value);
             });
 
@@ -221,6 +227,60 @@
                 document.getElementById("mode").bootstrapToggle("off", true);
             }
 
+        }
+
+        function updateCommands(topic, value) {
+
+            switch (topic) {
+
+                // ==================== SWITCHES ====================
+
+                case "MODE":
+                    updateMode(value);
+                    break;
+
+                case "POMPE":
+                    document.getElementById("pump")
+                        .bootstrapToggle(value, true);
+                    break;
+
+                case "VALVEEEC":
+                    document.getElementById("hotSolenoid")
+                        .bootstrapToggle(value, true);
+                    break;
+
+                case "VALVEEEF":
+                    document.getElementById("coldSolenoid")
+                        .bootstrapToggle(value, true);
+                    break;
+
+                // ==================== SLIDERS ====================
+
+                case "VALVEGB":
+                    console.log("Received valve value:", value);
+
+                    largeValve.setValue(Number(value), false, false);
+
+                    console.log("Actual slider value:", largeValve.getValue());
+
+                    document.getElementById("largeValveValue").textContent = value;
+                    break;
+
+                case "VALVEPB":
+                    smallValve.setValue(Number(value));
+                    document.getElementById("smallValveValue").textContent = value;
+                    break;
+
+                case "VALVEEC":
+                    hotValve.setValue(Number(value));
+                    document.getElementById("hotValveValue").textContent = value;
+                    break;
+
+                case "VALVEEF":
+                    coldValve.setValue(Number(value));
+                    document.getElementById("coldValveValue").textContent = value;
+                    break;
+            }
         }
     </script>
 </body>

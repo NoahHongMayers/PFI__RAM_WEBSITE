@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+
+<%- include('../partials/head.ejs') %>
+
+<body>
+    <div class="container">
+        <%- include('../partials/header.ejs') %>
+
+        <main class="ram-panel my-3">
+
+            <h1 class="h3 fw-bold mb-3">Mixer Control Panel</h1>
+
+            <!-- ==================== OPERATING MODE ==================== -->
+
+            <div class="ram-status mb-3">
+                <label for="mixerMode" class="fw-bold">Operating mode</label>
+
+                <input id="mixerMode" type="checkbox" data-toggle="toggle" data-width="125" data-onlabel="AUTO"
+                    data-offlabel="MANUAL" data-onstyle="primary" data-offstyle="warning" onchange="sendCommand('mixer', 'MODE', this.checked ? 'auto' : 'manuel'); 
+                        updateMixerMode(this.checked ? 'auto' : 'manuel');">
+            </div>
+
+            <div class="row g-3">
+
+                <!-- ==================== MANUAL CONTROL ==================== -->
+
+                <div class="col-md-4">
+                    <section class="ram-card">
+                        <h2 class="ram-heading">Manual Control</h2>
+
+                        <div class="p-3">
+
+                            <% for (const motor of ['A', 'B', 'C']) { %>
+
+                            <div class="d-flex align-items-center
+                                justify-content-between border-bottom py-3">
+
+                                <label for="motor<%= motor %>">
+                                    Motor <%= motor %>
+                                </label>
+
+                                <input id="motor<%= motor %>" type="checkbox" data-toggle="toggle" data-width="100"
+                                    data-onlabel="ON" data-offlabel="OFF" data-onstyle="success"
+                                    data-offstyle="secondary" disabled
+                                    onchange="sendCommand('mixer', 'MOT<%= motor %>', this.checked ? 'on' : 'off')">
+                            </div>
+
+                            <% } %>
+
+                        </div>
+                    </section>
+                </div>
+
+                <!-- ==================== AUTOMATIC CONTROL ==================== -->
+
+                <div class="col-md-8">
+                    <section class="ram-card">
+                        <h2 class="ram-heading">Automatic Control</h2>
+
+                        <fieldset id="recipeControls" class="p-3" disabled>
+
+                            <h3 class="h6 mb-3">New Recipe</h3>
+
+                            <div class="row g-2">
+
+                                <% for (const motor of ['A', 'B', 'C']) { %>
+
+                                <div class="col-4">
+                                    <label for="weight<%= motor %>" class="form-label">
+                                        Ingredient <%= motor %>
+                                    </label>
+
+                                    <div class="input-group input-group-sm">
+                                        <input id="weight<%= motor %>" type="number" min="1" step="1"
+                                            class="form-control" placeholder="100">
+
+                                        <span class="input-group-text">g</span>
+                                    </div>
+                                </div>
+
+                                <% } %>
+
+                            </div>
+
+                            <button type="button" class="btn btn-primary w-100 mt-3" onclick="addRecipe()">
+                                + Add Recipe
+                            </button>
+
+                            <!-- ==================== RECIPE QUEUE ==================== -->
+
+                            <hr>
+
+                            <h3 class="h6 mb-3">Recipe Queue</h3>
+
+                            <div class="table-responsive">
+                                <table class="table table-bordered text-center">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>A (g)</th>
+                                            <th>B (g)</th>
+                                            <th>C (g)</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="recipeList">
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- ==================== RECIPE COMMANDS ==================== -->
+
+                            <div class="d-flex gap-2">
+
+                                <button type="button" class="btn btn-success flex-fill"
+                                    onclick="sendCommand('mixer', 'RECETTEGO', 'go')">
+                                    Start
+                                </button>
+
+                                <button type="button" class="btn btn-outline-secondary flex-fill"
+                                    onclick="flushRecipes()">
+                                    Flush
+                                </button>
+
+                            </div>
+
+                        </fieldset>
+
+                        <div class="px-3 pb-3">
+                            <button type="button" class="btn btn-danger w-100"
+                                onclick="sendCommand('mixer', 'RECETTEGO', 'stop')">
+                                Stop
+                            </button>
+
+                            <div class="ram-status mt-3">
+                                <span>Recipe status</span>
+
+                                <span id="RECETTESTATUT" class="badge bg-secondary">
+                                    --
+                                </span>
+                            </div>
+                        </div>
+
+                    </section>
+                </div>
+
+            </div>
+        </main>
+
+        <%- include('../partials/footer.ejs') %>
+    </div>
+
+    <%- include('../partials/scripts.ejs') %>
+
+    <script>
+
+        socket.on("connect", function () {
+            console.log("Connected to server via Socket.IO");
+            sendCommand('root', 'REQUEST', '1');//send REQUEST TOPIC (RAM/REQUEST)
+        });
+
+        let recipes = [];
+
+        socket.on("connect", function () {
+            sendCommand('root', 'REQUEST', '1');
+        });
+
+        // ==================== MODE ====================
+
+        function updateMixerMode(mode) {
+
+            let auto = mode === "auto";
+
+            document.getElementById("recipeControls").disabled = !auto;
+
+            document.getElementById("mixerMode")
+                .bootstrapToggle(auto ? "on" : "off", true);
+
+            for (const motor of ["A", "B", "C"]) {
+                document.getElementById("motor" + motor)
+                    .bootstrapToggle(auto ? "disable" : "enable");
+            }
+        }
+
+        // ==================== ADD RECIPE ====================
+
+        function addRecipe() {
+
+            let a = Number(document.getElementById("weightA").value);
+            let b = Number(document.getElementById("weightB").value);
+            let c = Number(document.getElementById("weightC").value);
+
+            if (![a, b, c].every(w => Number.isInteger(w) && w > 0)) {
+                alert("Enter a valid weight for each ingredient.");
+                return;
+            }
+
+            sendCommand('mixer', 'RECETTE', `${a}_${b}_${c}`);
+
+            recipes.push([a, b, c]);
+
+            renderRecipes();
+        }
+
+        // ==================== DISPLAY RECIPES ====================
+
+        function renderRecipes() {
+
+            let list = document.getElementById("recipeList");
+
+            list.innerHTML = "";
+
+            for (let i = 0; i < recipes.length; i++) {
+
+                let recipe = recipes[i];
+
+                list.innerHTML += `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td>${recipe[0]}</td>
+                        <td>${recipe[1]}</td>
+                        <td>${recipe[2]}</td>
+                    </tr>
+                `;
+            }
+        }
+
+        // ==================== FLUSH RECIPES ====================
+
+        function flushRecipes() {
+
+            sendCommand('mixer', 'RECETTEGO', 'flush');
+
+            recipes = [];
+
+            renderRecipes();
+        }
+
+        // ==================== MQTT STATE UPDATES ====================
+
+        function updateMixer(topic, value) {
+
+            switch (topic) {
+
+                case "MODE":
+                    updateMixerMode(value);
+                    break;
+
+                case "MOTA":
+                    document.getElementById("motorA")
+                        .bootstrapToggle(value, true);
+                    break;
+
+                case "MOTB":
+                    document.getElementById("motorB")
+                        .bootstrapToggle(value, true);
+                    break;
+
+                case "MOTC":
+                    document.getElementById("motorC")
+                        .bootstrapToggle(value, true);
+                    break;
+
+                case "RECETTESTATUT":
+                    document.getElementById("RECETTESTATUT").textContent = value;
+                    break;
+            }
+        }
+
+        updateMixerMode("manuel");
+    </script>
+</body>
+
+</html>

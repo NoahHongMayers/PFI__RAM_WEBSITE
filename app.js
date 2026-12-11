@@ -83,6 +83,7 @@ app.use(require('./routes/index'));                 // Use the routes defined in
 app.use(require('./routes/greeting'));              // Use the routes defined in the 'greeting' module
 app.use(require('./routes/states'));                // Use the routes defined in the 'states' module
 app.use(require('./routes/command'));               // Use the routes defined in the 'command' module
+app.use(require('./routes/mixer'));                 // Use the routes defined in the 'mixer' module
 app.use(require('./routes/camera'));                // Use the routes defined in the 'camera' module
 app.use(require('./routes/editAlarms'));            // Use the routes defined in the 'editAlarms' module
 app.use(require('./routes/journal'));               // Use the routes defined in the 'journal' module
