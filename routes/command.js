@@ -1,6 +1,9 @@
 /**
  * @file     command.js
- * @brief    Command Room page router
+ * @author   Noah Hong Mayers | 202430525@edu.clg.qc.ca
+ * @version  1.0
+ * @date     15 Dec 2026
+ * @brief    command Router
  */
 
 var express = require('express');

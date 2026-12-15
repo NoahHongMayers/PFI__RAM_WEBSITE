@@ -1,8 +1,10 @@
 /**
  * @file     camera.js
- * @brief    Camera page router
+ * @author   Noah Hong Mayers | 202430525@edu.clg.qc.ca
+ * @version  1.0
+ * @date     October 30 2026
+ * @brief    Camera Router
  */
-
 var express = require('express');
 var router = express.Router();
 

@@ -1,3 +1,13 @@
+<!--
+ * @file     mixer.ejs
+ * @author   Noah Hong Mayers | 202430525@edu.clg.qc.ca
+ * @version  1.0
+ * @date     15 December 2026
+ * @brief    mixer Page
+ */
+ -->
+
+
 <!DOCTYPE html>
 <html>
 
@@ -264,6 +274,11 @@
 
                 case "RECETTESTATUT":
                     document.getElementById("RECETTESTATUT").textContent = value;
+
+                    if (value == "FINISHED") {
+                        recipes.shift();
+                        renderRecipes();
+                    }
                     break;
             }
         }

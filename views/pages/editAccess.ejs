@@ -1,0 +1,56 @@
+<!--
+ * @file     editAccess.ejs
+ * @author   Noah Hong Mayers | 202430525@edu.clg.qc.ca
+ * @version  1.0
+ * @date     15 December 2026
+ * @brief    Access management Page
+ */
+ -->
+
+<!DOCTYPE html>
+<html>
+
+<%- include('../partials/head.ejs') %>
+
+<body>
+
+    <div class="container">
+
+        <%- include('../partials/header.ejs') %>
+
+
+        <main class="mt-4">
+            <h1>Manage Access</h1>
+            <p>Account: <strong><%= login %></strong></p>
+
+            <form action="/adminEdit/<%= userId %>/editAccess" method="POST">
+                <div class="mb-3">
+                    <label for="newAccess" class="form-label">Access Level</label>
+                    <select id="newAccess" name="newAccess" class="form-select" required>
+                        <option value="0" <%= targetAccessLevel === 0 ? 'selected' : '' %>>Guest</option>
+                        <option value="1" <%= targetAccessLevel === 1 ? 'selected' : '' %>>Operator</option>
+                        <option value="2" <%= targetAccessLevel === 2 ? 'selected' : '' %>>Foreman</option>
+                        <option value="3" <%= targetAccessLevel === 3 ? 'selected' : '' %>>Admin</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Update Access Level</button>
+                <a href="/adminEdit" class="btn btn-outline-secondary">Cancel</a>
+            </form>
+        </main>
+
+        <%- include('../partials/footer.ejs') %>
+
+    </div>
+
+    <!--==============[ Scripts (must stay at the bottom of body) ]===============-->
+    <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-danger">
+        <%= error %>
+    </div>
+    <% } %>
+    <%- include('../partials/scripts.ejs') %>
+
+</body>
+
+</html>

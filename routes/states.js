@@ -1,7 +1,11 @@
 /**
  * @file     states.js
- * @brief    States page router
+ * @author   Noah Hong Mayers | 202430525@edu.clg.qc.ca
+ * @version  1.0
+ * @date     December 15 2026
+ * @brief    States Router
  */
+
 
 var express = require('express');
 var router = express.Router();

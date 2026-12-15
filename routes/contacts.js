@@ -2,10 +2,9 @@
  * @file     contacts.js
  * @author   Noah Hong Mayers | 202430525@edu.clg.qc.ca
  * @version  1.0
- * @date     October 30 2026
- * @brief    Contacts page router
+ * @date     15 Dec 2026
+ * @brief    contacts Router
  */
-
 var express = require('express');// Import the Express framework
 var router = express.Router();// Create a new router object to handle routes
 

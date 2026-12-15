@@ -32,6 +32,8 @@
         if (typeof updateAlarms === "function") {//if updateAlarms function exists where its called (only in editAlarms.ejs)
             updateAlarms(mqttMessage.topic, mqttMessage.data);
         }
+
+        //update mixer
         if (typeof updateMixer === "function" && mqttMessage.machine === "MELANGEUR") {//if updateMixer function exists where its called (only in mixer.ejs)
 
             updateMixer(mqttMessage.topic, mqttMessage.data);
@@ -41,10 +43,8 @@
             window.location.replace("/editAlarms");
         }
 
-
+        //handle updating state displays (text)
         let pageElement = document.getElementById(mqttMessage.topic);//topic is the ID
-
-
         if (pageElement) {
 
             if (mqttMessage.topic == "POIDS" || mqttMessage.topic == "TARE")
@@ -53,18 +53,19 @@
                 pageElement.textContent = mqttMessage.data;//modify states.ejs directly via ID
 
 
+            //modify the alarm UI when theres an alarm
             if (mqttMessage.topic.startsWith("ALR_")) {
-                const isActive = String(mqttMessage.data).trim().toUpperCase() === "ON";
+                const isActive = String(mqttMessage.data).trim().toUpperCase() === "ON";//isActive = 1(ON) or 0(ACK)
                 pageElement.classList.toggle("bg-danger", isActive);
                 pageElement.classList.toggle("bg-secondary", !isActive);
-                pageElement.classList.toggle("alarm-status-active", isActive);
+                pageElement.classList.toggle("alarm-status-active", isActive);//toggle animation
 
                 const alarmRow = pageElement.closest("tr");
                 if (alarmRow) {
-                    alarmRow.classList.toggle("table-danger", isActive);
+                    alarmRow.classList.toggle("table-danger", isActive);//highlight row in red
                 }
 
-                const acknowledgeButton = document.getElementById("ack-" + mqttMessage.topic);
+                const acknowledgeButton = document.getElementById("ack-" + mqttMessage.topic);//ack button change color
                 if (acknowledgeButton) {
                     acknowledgeButton.disabled = !isActive;
                     acknowledgeButton.classList.toggle("btn-warning", isActive);

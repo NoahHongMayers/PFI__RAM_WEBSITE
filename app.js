@@ -88,6 +88,9 @@ app.use(require('./routes/camera'));                // Use the routes defined in
 app.use(require('./routes/editAlarms'));            // Use the routes defined in the 'editAlarms' module
 app.use(require('./routes/journal'));               // Use the routes defined in the 'journal' module
 app.use(require('./routes/adminEdit'));             // Use the routes defined in the 'adminEdit' module
+app.use(require('./routes/editUser'));             // Use the routes defined in the 'editUser' module
+app.use(require('./routes/editAccess'));             // Use the routes defined in the 'editAccess' module
+app.use(require('./routes/editPassword'));             // Use the routes defined in the 'editPassword' module
 app.use(require('./routes/contacts'));              // Use the routes defined in the 'contacts' module
 
 app.use("/camera", express.static("camera-stream"));// Serve the camera stream files statically from the 'camera-stream' directory

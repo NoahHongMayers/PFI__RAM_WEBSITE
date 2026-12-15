@@ -1,0 +1,51 @@
+<!--
+ * @file     editUser.ejs
+ * @author   Noah Hong Mayers | 202430525@edu.clg.qc.ca
+ * @version  1.0
+ * @date     15 December 2026
+ * @brief    user management Page
+ */
+ -->
+
+<!DOCTYPE html>
+<html>
+
+<%- include('../partials/head.ejs') %>
+
+<body>
+
+    <div class="container">
+
+        <%- include('../partials/header.ejs') %>
+
+
+        <main class="mt-4">
+            <h1>Edit Username</h1>
+
+            <form action="<%= adminMode ? '/adminEdit/' + userId + '/editUser' : '/editUser' %>" method="POST">
+                <div class="mb-3">
+                    <label for="newUser" class="form-label">New Username</label>
+                    <input type="text" class="form-control" id="newUser" name="newUser" value="<%= login %>" required>
+                </div>
+
+
+
+                <% if (adminMode) { %>
+                <button type="submit" class="btn btn-primary">Update Username</button>
+                <a href="/adminEdit" class="btn btn-outline-secondary">Cancel</a>
+                <% } else { %>
+                <button type="submit" class="btn btn-primary">Update Username</button>
+                <a href="/greeting" class="btn btn-outline-secondary">Cancel</a>
+                <% } %>
+            </form>
+        </main>
+
+        <%- include('../partials/footer.ejs') %>
+
+    </div>
+
+    <!--==============[ Scripts (must stay at the bottom of body) ]===============-->
+    <%- include('../partials/scripts.ejs') %>
+</body>
+
+</html>

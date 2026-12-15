@@ -1,3 +1,12 @@
+<!--
+ * @file     command.ejs
+ * @author   Noah Hong Mayers | 202430525@edu.clg.qc.ca
+ * @version  1.0
+ * @date     15 December 2026
+ * @brief    Command Page
+ */
+ -->
+
 <!DOCTYPE html>
 <html>
 
@@ -158,6 +167,109 @@
                     </section>
                 </div>
 
+                <!-- ====================[ REMOTE STOP REQUEST ]==================== -->
+                <section class="ram-card mt-3">
+                    <h2 class="ram-heading">Emergency Stop Request</h2>
+
+                    <div class="p-3">
+                        <button type="button" class="btn btn-danger btn-lg w-100"
+                            onclick="sendCommand('ram', 'STOP', '1')">
+                            STOP
+                        </button>
+                        <p class="small text-muted mb-0 mt-2">
+                            Software Side Stop Only
+                        </p>
+                    </div>
+                </section>
+
+                <section class="ram-card mt-3">
+                    <h2 class="ram-heading">Hue Lighting</h2>
+
+                    <div class="p-3">
+
+
+                        <!-- Left bulb -->
+                        <div class="d-flex align-items-center justify-content-between border-bottom py-3">
+                            <span class="fw-semibold" style="width: 1000px;">Left bulb</span>
+
+                            <input type="color" class="form-control form-control-color"
+                                onchange="socket.emit('hueColor', 'left', this.value)">
+
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-success px-4"
+                                    onclick="socket.emit('hueWrite', 'left', true)">
+                                    ON
+                                </button>
+
+                                <button type="button" class="btn btn-outline-secondary px-4"
+                                    onclick="socket.emit('hueWrite', 'left', false)">
+                                    OFF
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Middle bulb -->
+                        <div class="d-flex align-items-center justify-content-between border-bottom py-3">
+                            <span class="fw-semibold" style="width: 1000px;">Middle bulb</span>
+
+                            <input type="color" class="form-control form-control-color"
+                                onchange="socket.emit('hueColor', 'middle', this.value)">
+
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-success px-4"
+                                    onclick="socket.emit('hueWrite', 'middle', true)">
+                                    ON
+                                </button>
+
+                                <button type="button" class="btn btn-outline-secondary px-4"
+                                    onclick="socket.emit('hueWrite', 'middle', false)">
+                                    OFF
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right bulb -->
+                        <div class="d-flex align-items-center justify-content-between border-bottom py-3">
+                            <span class="fw-semibold" style="width: 1000px;">Right bulb</span>
+
+                            <input type="color" class="form-control form-control-color"
+                                onchange="socket.emit('hueColor', 'right', this.value)">
+
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-success px-4"
+                                    onclick="socket.emit('hueWrite', 'right', true)">
+                                    ON
+                                </button>
+
+                                <button type="button" class="btn btn-outline-secondary px-4"
+                                    onclick="socket.emit('hueWrite', 'right', false)">
+                                    OFF
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- LED strip -->
+                        <div class="d-flex align-items-center justify-content-between py-3">
+                            <span class="fw-semibold" style="width: 1000px;">LED Strip</span>
+
+                            <input type="color" class="form-control form-control-color"
+                                onchange="socket.emit('hueColor', 'strip', this.value)">
+
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-success px-4"
+                                    onclick="socket.emit('hueWrite', 'strip', true)">
+                                    ON
+                                </button>
+
+                                <button type="button" class="btn btn-outline-secondary px-4"
+                                    onclick="socket.emit('hueWrite', 'strip', false)">
+                                    OFF
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
             </div>
         </main>
 

@@ -2,8 +2,8 @@
  * @file     index.js
  * @author   Noah Hong Mayers | 202430525@edu.clg.qc.ca
  * @version  1.0
- * @date     October 30 2026
- * @brief    Home Page Router
+ * @date     December 15 2026
+ * @brief    Home page Router + Posts
  */
 
 var express = require('express');// Import the Express framework
@@ -40,6 +40,18 @@ router.post('/login', function (req, res) {
 
   connection.query(sql, [login], function (err, rows) {
 
+    if (err) {
+      console.error(err);
+      return res.status(500).send('Database error');
+    }
+
+    if (!rows.length || rows[0].password !== password) {
+      return res.status(401).render('pages/index', {
+        title: 'Login',
+        accessLevel: 0,
+        error: 'Invalid login or password'
+      });
+    }
 
     if (rows[0].password !== password) {
       return res.render('pages/index', {

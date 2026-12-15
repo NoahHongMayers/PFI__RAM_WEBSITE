@@ -42,11 +42,20 @@
             <% break;
         } %>
 
+
+            <div class="d-flex flex-wrap gap-2">
+                <a href="/editUser" class="btn btn-primary">Change Username</a>
+                <a href="/editPassword" class="btn btn-primary">Change Password</a>
+            </div>
+
+            </br>
+            
             <form action="/logout" method="POST">
-                <button type="submit" class="btn btn-danger">
-                    Log Out
-                </button>
+                <button type="submit" class="btn btn-danger">Log Out</button>
             </form>
+
+
+
         </main>
 
         <%- include('../partials/footer.ejs') %>

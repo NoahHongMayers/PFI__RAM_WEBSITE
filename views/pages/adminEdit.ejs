@@ -37,13 +37,17 @@
                     <tr>
                         <td><%= user.id %></td>
                         <td><%= user.login %></td>
-                        <td>Not displayed</td>
+                        <td><%= '*'.repeat(user.password.length) %></td>
                         <td><%= user.access_level %></td>
                         <td><%= user.greeting %></td>
 
                         <td>
-                            <a href="/adminEdit/<%= user.id %>/editGreeting" class="btn btn-primary">
-                                Edit Greeting
+                            <a href="/adminEdit/<%= user.id %>/editUser" class="btn btn-primary">
+                                Edit Username
+                            </a>
+
+                            <a href="/adminEdit/<%= user.id %>/editAccess" class="btn btn-primary">
+                                Manage Access
                             </a>
 
                             <a href="/adminEdit/<%= user.id %>/editPassword" class="btn btn-warning">

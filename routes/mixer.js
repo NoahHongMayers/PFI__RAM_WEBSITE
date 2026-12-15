@@ -1,6 +1,9 @@
 /**
  * @file     mixer.js
- * @brief    Mixer page router
+ * @author   Noah Hong Mayers | 202430525@edu.clg.qc.ca
+ * @version  1.0
+ * @date     December 15 2026
+ * @brief    Mixer Router
  */
 
 var express = require('express');
