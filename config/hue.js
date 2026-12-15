@@ -1,3 +1,13 @@
+/**
+ * @file     hue.js
+ * @author   Noah Hong Mayers | 202430525@edu.clg.qc.ca
+ * @version  1.0
+ * @date     Dec 15 2026
+ * @brief    Phillips Hue Exported Control functions 
+ */
+
+/** =============[ Developped by GPT-6 Luna]============= */
+
 const Hue = require("philips-hue");
 
 const hue = new Hue();

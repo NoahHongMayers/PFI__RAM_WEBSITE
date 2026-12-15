@@ -1,3 +1,12 @@
+/* 
+ * @file     style.css
+ * @author   Noah Hong Mayers | 202430525@edu.clg.qc.ca
+ * @version  1.0
+ * @date     December 15 2026
+ * @brief    stylesheet
+ */
+
+
 html, body {
     height: 100%;
     margin: 0;
@@ -18,6 +27,10 @@ body > .container {
     flex: 1;
     flex-direction: column;
 }
+
+
+/* =====[ DEVELOPPED BY GPT-6 Luna ]======== */
+
 
 main {
     flex: 1;
